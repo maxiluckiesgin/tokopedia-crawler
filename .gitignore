@@ -1,0 +1,20 @@
+.env
+.env.*
+.venv/
+*.pyc
+__pycache__/
+playwright-report/
+test-results/
+output/
+screenshots/
+
+# Legacy sensitive output paths kept ignored if old commands created them.
+tokopedia-state.json
+tokopedia-cookies.json
+tokopedia-orders.json
+tokopedia-order-api.json
+tokopedia-network-log.json
+tokopedia-orders-simple.json
+tokopedia-orders-report.md
+tokopedia-orders-report.txt
+tokopedia-orders-message.txt
