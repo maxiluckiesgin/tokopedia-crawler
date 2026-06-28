@@ -338,7 +338,12 @@ async def wait_for_api_capture(page: Page, captured: list[dict]) -> str:
         if captured:
             return "api_loaded"
 
-        page_text = normalize_text(await page.locator("body").inner_text(timeout=5000))
+        try:
+            page_text = normalize_text(await page.locator("body").inner_text(timeout=5000))
+        except Error:
+            await page.wait_for_timeout(1000)
+            continue
+
         lowered = page_text.lower()
 
         if "maaf, permintaan anda tidak dapat diproses" in lowered:
